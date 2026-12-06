@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><link rel="manifest" href="/manifest.json">
+<title>YouTube Comment Assistant</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="yt">▶</span><div><b>Comment Assistant</b><small>YouTube creator helper</small></div></div><span id="connection" class="pill">Checking…</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">LESS TAPPING, MORE CREATING</p><h1>Your comments,<br><em>taken care of.</em></h1><p class="muted">Automatically like new comments and reply in your chosen style.</p></div><div class="heroIcon">♡</div></section>
+<section class="panel connect">
+ <div><h2>Channel connection</h2><p id="channelText" class="muted">Connect your mom's YouTube channel to begin.</p></div>
+ <a class="primary" id="connectBtn" href="/auth/google">Connect YouTube</a>
+ <button class="quiet hidden" id="disconnectBtn">Disconnect</button>
+</section>
+<section class="stats">
+ <div class="stat"><span>Processed</span><b id="total">0</b></div><div class="stat"><span>Liked</span><b id="liked">0</b></div><div class="stat"><span>Replies sent</span><b id="replied">0</b></div><div class="stat"><span>Errors</span><b id="errors">0</b></div>
+</section>
+<section class="panel">
+ <div class="sectionHead"><div><h2>Automation</h2><p class="muted">Turn the assistant on when settings are ready.</p></div><label class="switch"><input id="enabled" type="checkbox"><span></span></label></div>
+ <div class="setting"><div><b>Automatically like comments</b><small>Like each new published top-level comment once.</small></div><label class="switch"><input id="autoLike" type="checkbox" checked><span></span></label></div>
+ <div class="setting"><div><b>Reply mode</b><small>Choose one reply style, or turn replies off.</small></div><select id="replyMode"><option value="fixed">Same reply for everyone</option><option value="ai">AI writes a personal reply</option><option value="off">No automatic replies</option></select></div>
+ <div id="fixedWrap" class="field"><label for="fixedReply">Your standard reply</label><textarea id="fixedReply" rows="3">Thank you so much for your love and support! ❤️🙏</textarea></div>
+ <div id="aiWrap" class="field hidden"><label for="aiPrompt">AI reply instructions</label><textarea id="aiPrompt" rows="3">Write a warm, natural, concise reply in the creator's friendly voice. Reply in the same language as the comment.</textarea><p id="aiHint" class="hint">AI replies need an OpenAI API key configured by the app administrator.</p></div>
+ <div class="actions"><button class="primary" id="save">Save settings</button><button class="secondary" id="runNow">Check for comments now</button></div>
+ <p id="message" class="message" role="status"></p>
+</section>
+<section class="panel"><div class="sectionHead"><div><h2>Recent activity</h2><p class="muted">Latest comments handled by the assistant.</p></div><button class="quiet" id="refresh">Refresh</button></div><div id="activity" class="activity"><p class="muted">No comments processed yet.</p></div></section>
+<footer>Made to reduce repetitive work. Keep automation respectful and review activity regularly.</footer>
+</main><script src="/app.js"></script>
+</body></html>
